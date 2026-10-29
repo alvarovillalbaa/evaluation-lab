@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evaluation-lab"
+version = "0.1.0"
+description = "Offline, provenance-bound decision evaluation and clustered comparisons"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["research-contracts==0.1.0"]
+
+[project.scripts]
+evaluation-lab = "evaluation_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
