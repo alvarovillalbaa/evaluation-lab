@@ -61,3 +61,5 @@ FND-02 and the other portfolio specs are optional future producers.
 
 No hosted calls, provider spend, production integration, aircraft or grid
 actuation is part of this release. No redistribution license is assigned.
+The remaining [fresh-install gate](docs/reproduction.md) has a guarded,
+disposable reproduction command; it must wait for the storage preflight.

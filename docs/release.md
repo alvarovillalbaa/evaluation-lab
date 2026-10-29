@@ -50,8 +50,12 @@ and full scorecard/contract replay with networking disabled.
 The same tool's --fresh-python option checks an independently created clean
 installation without adding either project's source path. That step must wait
 for Storage Guard to pass or an authorized clean remote environment.
+The [fresh-install helper](reproduction.md) prepares a disposable wheel-based
+installation only after that preflight succeeds. Its negative guard fixture
+adds a sixteenth test and verifies that rejection prevents exports, downloads
+and environment creation. The real installation remains unexecuted.
 
-Local Storage Guard reported 16.9 GiB free against 30.1 GiB required at the latest
+Local Storage Guard reported 18.9 GiB free against 30.1 GiB required at the latest
 preflight. The installed dependency footprint was measured before estimating
 the small disposable environment; no environment/dependency creation, large
 worktree, app build or database was attempted after the failure. Source and
