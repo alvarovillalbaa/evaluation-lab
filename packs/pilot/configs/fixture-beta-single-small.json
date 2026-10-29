@@ -1,0 +1,1 @@
+{"budget":{"id":"small","spend":0,"version":"budget-001","wall_time_ms":25},"harness":{"id":"single","version":"local-policy-001"},"model":{"family":"fixture-beta","id":"fixture-beta","version":"fixture-revision-001"},"tools":{"allowlist":["lookup"],"id":"local-read-only-lookup","version":"fixture-001"}}

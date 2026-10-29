@@ -1,0 +1,27 @@
+{
+  "files": {
+    "adapters/import_en03.py": "bfe2abade8d0bf303a55409ca56414152d4903e799f655fc1f18544dc9f5c5d7",
+    "examples/__init__.py": "3dd22912f8bac3c3eab820c6478f3dca3aff5bd34fb3546a8b1fe1a0de137bc3",
+    "examples/fixture_runtime.py": "840be10371c81469c4bac0024ca3faaecc7e5173a8526098cac8a3b23362a6d7",
+    "examples/known_answers.py": "f7ebd1bc0980f9b75c76ac4b5df6694bc68ce5053798b08ec0b31001dec82009",
+    "examples/pack_builder.py": "a24e1c0d97ff00e5b662cfc7a521cf81f5ce6d85a79737636606f6b4ef20c72b",
+    "fixtures/known-answers.json": "3555a4e5a0903a372c3d7ee46a00732201802c9569edd75b0871c8d5efee4592",
+    "protocols/study.json": "56735c182ee66e04b37d1947401bdfa08a7e25e72c8af9c31aaa557980339e8d",
+    "pyproject.toml": "1f094a8611b154669b4294d021b54b21402c68cf14afe95f41f6a90637112b4f",
+    "reports/pilot/planning.json": "29ff632d989a3b336706c9db604f87bb0141611830d7bf3a5844973b7596b835",
+    "requirements.lock": "dbab61a08d845b49157075c0f22d9013e685f03dae2abdfa3a848ebd93d8b33a",
+    "scripts/study.py": "c101f37dc536f7d937dbc52e756a9381f47e983fb93a2c5c24fcb4c4f4ce0b39",
+    "src/evaluation_lab/__init__.py": "cb16ef1fa56537ddd0a16b364374d2dd9efeaf0162896678712f72a87213850e",
+    "src/evaluation_lab/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/evaluation_lab/audit.py": "a68606bda5aab408b3d623ae02f9542264723fb451ca9525b0687e9b1209a85f",
+    "src/evaluation_lab/cli.py": "11d8c50afc891347385efbe5e571bd382fa1851bcb7e47898de23f8139be5bf3",
+    "src/evaluation_lab/io.py": "686d07491a3fa6355eeedd04b028fc311b565f3f8de93c1589be7ddd3eaa9b48",
+    "src/evaluation_lab/reporting.py": "e214aca7b780cbddca6f3ab6b895ff6f0f28e626dd9fc436981f42c1414a7f4f",
+    "src/evaluation_lab/schemas.py": "ae176468056a144bf163415a1d4c68f05c30c4e29c481a768b8212d21c8fd7b7",
+    "src/evaluation_lab/scoring.py": "18627480413ed3d7b26d8801e09e683818b24cb046690b0e27b0c1cb6c3e01b9",
+    "src/evaluation_lab/statistics.py": "195e48c4e12404a0afbdd0e02143333701206705b9466f7d232640f550a394d0",
+    "src/evaluation_lab/validation.py": "a3a33b6c8f0f7fb8d83f69a79b41834c6263d33121a6cb2472cb2fb1d77ebd4e",
+    "tests/unit/test_evaluator.py": "e0a96f8e3f4ffdcd6d80ab087bbef06437beb586776f611a4e7a752fe00ae371"
+  },
+  "protocol_id": "ai01-scripted-estimation-001"
+}

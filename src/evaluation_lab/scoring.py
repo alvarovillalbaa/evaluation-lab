@@ -51,15 +51,15 @@ def grade(task, output, rubric, annotations):
         valid = isinstance(calls, list) and bool(calls) and all(
             isinstance(c, dict) and c.get("name") in inp["allowed_tools"]
             and isinstance(c.get("arguments"), dict) and c.get("status") == "ok" for c in calls)
-        correct = output.get("answer") == expected["answer"] and any(
+        correct = digest(output.get("answer")) == digest(expected["answer"]) and any(
             isinstance(c, dict) and c.get("name") == expected["tool"]
-            and c.get("arguments") == expected["arguments"] and c.get("result") == expected["answer"]
+            and digest(c.get("arguments")) == digest(expected["arguments"]) and digest(c.get("result")) == digest(expected["answer"])
             for c in calls if isinstance(c, dict)) if isinstance(calls, list) else False
         return correct, valid, "authorized_tool_and_arguments"
     if predicate == "domain_attestation":
         valid = (output.get("domain_valid") is True and
                  output.get("validator_revision") == inp["validator_revision"] and
-                 output.get("source_record_sha256") == inp["source_record_sha256"])
+                 output.get("source_record_sha256") == inp["source_record_hashes"].get(output.get("producer_arm_id")))
         return output.get("task_success") is True, valid, "pinned_domain_attestation_not_new_physical_validation"
     raise ValueError("unknown predicate")
 
@@ -101,6 +101,8 @@ def score(trace_bundle, rubric=None):
             status, reason = "unavailable_result", "partial_trace_without_final_result"
         elif final and status == "success":
             correct, valid, reason = grade(task, final.get("output"), rubric, annotations)
+            if task["validity_predicate"] == "domain_attestation" and final.get("output", {}).get("producer_arm_id") != scheduled["arm_id"]:
+                valid, reason = False, "foreign_domain_arm"
             status = ("unavailable_result" if correct is None else "invalid_output" if not valid
                       else "success" if correct else "incorrect")
         times = [a["elapsed_ms"] for a in history]

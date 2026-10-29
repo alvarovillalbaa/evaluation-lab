@@ -96,6 +96,15 @@ class EvaluatorTests(unittest.TestCase):
             if kind == "event-sequence": b["trace_events"][1]["sequence"] = 0
             with self.assertRaises(ValueError): score(b)
 
+    def test_trace_and_source_split_cannot_be_relabelled(self):
+        b = deepcopy(self.bundle)
+        b["trace_events"][0]["run_id"] = b["attempts"][1]["run_id"]
+        with self.assertRaises(ValueError): score(b)
+        m = deepcopy(self.bundle["manifest"])
+        m["tasks"][0]["split"] = "test"
+        seal(m)
+        self.assertIn("split.membership", [e["code"] for e in validate(m)])
+
     def test_external_graders_require_provenance_calibration_and_adjudication(self):
         b = deepcopy(self.bundle)
         b["manifest"]["rubric"].update(mode="external", calibration_ref="frozen-calibration-001")

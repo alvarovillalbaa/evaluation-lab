@@ -28,6 +28,10 @@ def validate(manifest, *, root=None):
                 "schedule", "unsupported_cells", "bindings"]
     if not isinstance(manifest, dict):
         return [{"code": "manifest.type", "path": "", "message": "Manifest must be an object"}]
+    try:
+        digest(manifest)
+    except (TypeError, ValueError):
+        return [{"code": "json.invalid", "path": "", "message": "JSON must contain finite, serializable values"}]
     for key in required:
         if key not in manifest:
             fail("manifest.missing", "/" + key, "Required field is missing")
@@ -74,6 +78,16 @@ def validate(manifest, *, root=None):
             fail("split.invalid", path + "/split", "Unknown task split")
         if task["validity_predicate"] not in PREDICATES:
             fail("predicate.unsupported", path, "No arbitrary executable predicate is accepted")
+        inp, expected, pred = task["input"], task["expected"], task["validity_predicate"]
+        if pred == "structured_bounds" and (not all(number(inp.get(k)) for k in ("minimum", "maximum")) or not number(expected.get("action"))):
+            fail("task.predicate_config", path, "Numeric predicate needs finite bounds and truth")
+        if pred == "evidence_support" and (not isinstance(inp.get("as_of"), str) or not isinstance(inp.get("evidence"), list)
+                or any(not isinstance(e, dict) or not isinstance(e.get("evidence_id"), str) or not isinstance(e.get("available_at"), str) for e in inp.get("evidence", []))):
+            fail("task.predicate_config", path, "Evidence predicate needs timestamped evidence records")
+        if pred == "tool_contract" and (not isinstance(inp.get("allowed_tools"), list) or not isinstance(expected.get("arguments"), dict)):
+            fail("task.predicate_config", path, "Tool predicate needs an explicit allowlist and expected arguments")
+        if pred == "domain_attestation" and (not isinstance(inp.get("validator_revision"), str) or not isinstance(inp.get("source_record_hashes"), dict)):
+            fail("task.predicate_config", path, "Domain predicate needs pinned validator and per-arm source hashes")
         if task["input_artifact_hash"] != digest(task["input"]):
             fail("input.digest", path + "/input_artifact_hash", "Input content does not match its hash")
         if task["expected_outcome_ref"] != {"scenario_id": sid, "sha256": digest(task["expected"])}:
@@ -96,8 +110,11 @@ def validate(manifest, *, root=None):
                     or ref.get("group_id") in test_groups):
                 fail("split.leakage", f"/data_policy/{context}/{index}", "Held-out material entered an evaluation context")
     declared = {rid for split in manifest["dataset"]["splits"] for rid in split["record_ids"]}
+    memberships = {rid: split["name"] for split in manifest["dataset"]["splits"] for rid in split["record_ids"]}
     if declared != ids or set(manifest["experiment"]["scenario_ids"]) != ids:
         fail("identity.dataset", "/tasks", "Dataset, experiment and task identities must agree")
+    if any(memberships.get(t.get("scenario_id")) != t.get("split") for t in tasks):
+        fail("split.membership", "/tasks", "Task splits must match the frozen dataset memberships")
     arm_ids = {a["arm_id"] for a in manifest["experiment"]["arms"]}
     if set(manifest["factors"]) != arm_ids:
         fail("factors.coverage", "/factors", "Every executed arm needs explicit factor metadata")

@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 import hashlib
+from importlib.metadata import version
 import math
 from pathlib import Path
 import statistics
@@ -102,10 +103,12 @@ def main():
         "started_at": started_at, "finished_at": datetime.now(timezone.utc).isoformat(),
         "wall_seconds": time.perf_counter() - started, "python": sys.version,
         "python_executable": Path(sys.executable).name,
+        "dependencies": {name: version(name) for name in ("jsonschema", "referencing", "jsonschema-specifications", "attrs", "rpds-py")},
         "provider_calls": 0, "provider_spend_eur": 0,
         "latency_cost_input_kind": "synthetic; evaluator wall time recorded separately"})
     print({"stage": args.mode, "scheduled": len(scorecard["rows"]),
-           "attempt_records": len(bundle["attempts"]), "comparison": comparison["gate"]})
+           "attempt_records": len(bundle["attempts"]), "decision": comparison["gate"]["decision"],
+           "reason": comparison["gate"]["reason"]})
 
 
 if __name__ == "__main__":

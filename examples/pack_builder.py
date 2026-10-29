@@ -39,8 +39,9 @@ def seal(manifest):
 
 
 def manifest(tasks, factors=None, *, repetitions=1, prefix="hand", stage="fixture", root=None,
-             revision="fixture-revision-001", unsupported=None, plan=None):
+             revision="fixture-revision-001", unsupported=None, plan=None, limitations=None):
     factors = deepcopy(factors or {"fixture-alpha-single-small": factor()})
+    limits = limitations or LIMITATIONS
     base = f"packs/{prefix}"
     files = {}
     def put(name, value):
@@ -53,7 +54,7 @@ def manifest(tasks, factors=None, *, repetitions=1, prefix="hand", stage="fixtur
                 "payload_sha256": payload_ref["sha256"], "payload_schema": "ai01-task-pack-0.1.0",
                 "evidence_class": "synthetic_fixture", "units": {"probability": "1", "latency": "ms"},
                 "provenance": {"source_refs": ["local-authored-synthetic-fixtures"], "created_at": STAMP,
-                               "producer_revision": revision, "parent_artifact_ids": []}, "limitations": LIMITATIONS}
+                               "producer_revision": revision, "parent_artifact_ids": []}, "limitations": limits}
     artifact_ref = put(base + "/artifact.json", artifact)
     artifact_ref["hash_scope"] = "manifest"
     splits = defaultdict(list)
@@ -69,7 +70,7 @@ def manifest(tasks, factors=None, *, repetitions=1, prefix="hand", stage="fixtur
                "split_policy": {"grouping_key": "group_id", "time_policy": "Whole generated groups kept within one split; no learned forecasts.",
                                 "deduplication_policy": "Stable task identities, input hashes and group IDs.",
                                 "holdout_access_policy": "Main group seeds disjoint from pilot; frozen before evaluation."},
-               "parent_dataset_ids": [], "limitations": LIMITATIONS}
+               "parent_dataset_ids": [], "limitations": limits}
     dataset_ref = put(base + "/dataset.json", dataset)
     dataset_ref["hash_scope"] = "manifest"
     protocol = plan or {"version": "fixture-protocol-001", "purpose": "Known-answer conformance, no population inference"}
@@ -96,7 +97,7 @@ def manifest(tasks, factors=None, *, repetitions=1, prefix="hand", stage="fixtur
                                "aggregation": "Scheduled task fraction; paired uncertainty resamples whole source groups."}],
                   "primary_metric_id": "successful-valid-completion", "failure_policy": "Keep every attempt; absent/partial tasks remain in the scheduled denominator; unknown measurements are null with reasons.",
                   "analysis_plan": "Paired group bootstrap, fixed seed and frozen practical threshold. Synthetic findings cannot promote a real model.",
-                  "stopping_rule": "Execute the full frozen schedule once, retaining all failures.", "limitations": LIMITATIONS}
+                  "stopping_rule": "Execute the full frozen schedule once, retaining all failures.", "limitations": limits}
     put(base + "/experiment.json", experiment)
     schedule = [{"run_id": f"{t['scenario_id']}-{aid}-r{rep}", "scenario_id": t["scenario_id"],
                  "arm_id": aid, "repetition": rep} for t in tasks for aid in sorted(factors) for rep in range(repetitions)]

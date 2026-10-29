@@ -16,6 +16,8 @@ def compare(result_bundles, analysis_plan):
         for key in ("scoring_version", "rubric_sha256", "sample_manifest_id", "data_policy_fingerprint"):
             if bundle[key] != first[key]:
                 raise ValueError("Comparisons require identical inputs, data policy and scorers: " + key)
+        if bundle["unsupported_cells"] != first["unsupported_cells"]:
+            raise ValueError("Unsupported matrix cells differ between scorecards")
     arms, rows = {}, defaultdict(dict)
     for bundle in result_bundles:
         for aid, factor in bundle["factors"].items():
@@ -77,6 +79,10 @@ def compare(result_bundles, analysis_plan):
         effect = statistics.mean(cluster_values)
         interval = [percentile(boot, 0.025), percentile(boot, 0.975)]
     threshold = analysis_plan["practical_effect"]
+    direction = analysis_plan.get("direction", "maximize")
+    if direction not in {"maximize", "minimize"}:
+        raise ValueError("Metric direction must be explicit maximize or minimize")
+    benefit_interval = interval if direction == "maximize" or interval is None else [-interval[1], -interval[0]]
     decision, reason = "inconclusive", "Uncertainty overlaps the practical threshold"
     if missing:
         reason = "Missing continuous outcomes; no complete-case selection"
@@ -84,17 +90,18 @@ def compare(result_bundles, analysis_plan):
         reason = "Synthetic mechanism check; not a claim about actual model families or deployment"
     elif critical_regressions:
         decision, reason = "fail", "Critical constraint regressions present"
-    elif interval and interval[0] > threshold:
+    elif benefit_interval and benefit_interval[0] > threshold:
         costs_known = all(r["cost"] is not None for aid in (control, treatment) for r in rows[aid].values() if r["attempted"])
         if costs_known:
             decision, reason = "pass", "Paired interval exceeds the frozen practical threshold without critical regressions"
         else:
             reason = "Quality evidence does not establish complete cost coverage"
-    elif interval and interval[1] < 0:
+    elif benefit_interval and benefit_interval[1] < 0:
         decision, reason = "fail", "Paired effect is below zero"
     result = {"version": "ai01-comparison-0.1.0", "plan_sha256": digest(analysis_plan),
               "control": control, "treatment": treatment, "track": analysis_plan["track"],
               "metric": metric, "effect_treatment_minus_control": effect,
+              "direction": direction,
               "interval_95": interval, "unit": analysis_plan.get("unit", "1"),
               "paired_task_repetitions": len(rows[control]), "independent_cluster_count": len(grouped),
               "paired_binary_table": paired_counts, "critical_regressions": critical_regressions,
