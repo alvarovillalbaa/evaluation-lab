@@ -54,8 +54,11 @@ The [fresh-install helper](reproduction.md) prepares a disposable wheel-based
 installation only after that preflight succeeds. Its negative guard fixture
 adds a sixteenth test and verifies that rejection prevents exports, downloads
 and environment creation. The real installation remains unexecuted.
+The [updated isolated-export receipt](clean-export-16-tests.json) passes all
+sixteen tests and full replay. The [installation-gate receipt](install-gate.json)
+records the real helper stopping at preflight before creating any environment.
 
-Local Storage Guard reported 18.9 GiB free against 30.1 GiB required at the latest
+Local Storage Guard reported 17.9 GiB free against 30.1 GiB required at the latest
 preflight. The installed dependency footprint was measured before estimating
 the small disposable environment; no environment/dependency creation, large
 worktree, app build or database was attempted after the failure. Source and
