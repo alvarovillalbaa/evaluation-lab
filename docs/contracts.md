@@ -45,6 +45,9 @@ attempted plus unattempted; attempted equals valid plus failed. Each aggregate
 links its precise run IDs to row-level attempt hashes. Output results.json
 resolves rows.json.gz relative to the report directory's explicit validation
 root. Input envelopes resolve relative to the caller's declared input root.
+Library scorecards retain scheduled source groups for availability analysis;
+FND-01 envelopes count groups with at least one actual attempt, as that contract
+requires. Neither interpretation removes unattempted tasks from the primary rate.
 
 Comparisons require identical sample seals, data policy and scoring/rubric
 versions, plus exact paired coverage. Controlled comparisons hold permitted

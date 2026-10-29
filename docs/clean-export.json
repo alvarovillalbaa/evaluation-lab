@@ -1,0 +1,22 @@
+{
+  "dependency_installation_proven": false,
+  "mode": "export",
+  "network": "disabled",
+  "package_from_fresh_install": false,
+  "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "source_revision": "916b28fb02b7c36a7f561b590cc178bc29da4d8c",
+  "status": "PASS",
+  "tests": 15,
+  "verification": {
+    "human_audit": "pending; no human-graded claim",
+    "imported_domain_episodes": 270,
+    "main_independent_groups": 40,
+    "main_rows": 2880,
+    "manual_known_answers": 13,
+    "result_envelopes": 34,
+    "retained_attempt_records": 3905,
+    "scorecard_rows": 3595,
+    "status": "PASS",
+    "unsupported_cells": 2
+  }
+}

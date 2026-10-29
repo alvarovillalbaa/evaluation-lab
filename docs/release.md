@@ -20,8 +20,8 @@ FND-02 or any other portfolio spec.
 | M4 / G03–G05 | Frozen 2,880-task estimation matrix, forty independent groups, complete outcomes, inconclusive gate and explicit exclusions; blinded packet pending, no subjective/human claims |
 | M5 | CLI, report template, reference packs and reproduction tools implemented; **fresh installation remains pending** |
 
-The [verification receipt](verification.json) records fifteen-test-adjacent
-conformance evidence: 3,595 scored rows, 3,905 attempts, 34 FND-01 envelopes,
+The [verification receipt](verification.json) records conformance evidence:
+3,595 scored rows, 3,905 attempts, 34 FND-01 envelopes,
 forty main groups and 270 imported episodes. Tests cover thirteen hand-scored
 answers, four leakage channels, corrupt seals, missing versions, duplicate and
 foreign identities, resource caps, partial/missing measurements, grading states,
@@ -45,6 +45,8 @@ git diff --check main
 
 The export check uses isolated Python with networking disabled and explicitly
 declared existing FND-01 sources/dependencies. It is not proof of a fresh install.
+The [clean-export receipt](clean-export.json) passed all fifteen tests, the CLI
+and full scorecard/contract replay with networking disabled.
 The same tool's --fresh-python option checks an independently created clean
 installation without adding either project's source path. That step must wait
 for Storage Guard to pass or an authorized clean remote environment.
