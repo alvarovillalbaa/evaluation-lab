@@ -19,7 +19,8 @@ def export_scorecard(scorecard, directory):
             "scheduled_count": arm["scheduled_count"], "attempted_count": arm["attempted_count"],
             "unattempted_count": arm["unattempted_count"], "unattempted_reasons": ([{"reason": "no_attempt_recorded", "count": arm["unattempted_count"]}] if arm["unattempted_count"] else []),
             "valid_count": arm["valid_count"], "failed_count": arm["failed_count"],
-            "independent_unit_count": arm["independent_unit_count"],
+            "independent_unit_count": len({r["group_id"] for r in scorecard["rows"]
+                                           if r["arm_id"] == aid and r["attempted"]}),
             "estimate": {"status": "reported", "value": arm["successful_valid_rate"], "unit": "1",
                          "method": "Successful-and-valid tasks divided by all scheduled tasks; nested repetitions retained."},
             "failures": [{"type": k, "count": v} for k, v in arm["status_counts"].items() if k not in {"success", "unattempted"}],
