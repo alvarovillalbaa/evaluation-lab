@@ -61,5 +61,7 @@ FND-02 and the other portfolio specs are optional future producers.
 
 No hosted calls, provider spend, production integration, aircraft or grid
 actuation is part of this release. No redistribution license is assigned.
-The remaining [fresh-install gate](docs/reproduction.md) has a guarded,
-disposable reproduction command; it must wait for the storage preflight.
+The [fresh-install proof](docs/fresh-install.json) passes all 17 tests, the CLI
+and full scorecard replay using installed wheels without network access.
+The [reproduction procedure](docs/reproduction.md) records the task-scoped
+storage exception authorized by the user; the default reserve remains 30 GiB.

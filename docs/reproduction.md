@@ -1,8 +1,9 @@
 # Fresh-install reproduction gate
 
 The existing clean-export receipt proves source/CLI/test replay with networking
-disabled. It deliberately does not prove package installation. M5 remains open
-until the fresh-install receipt passes.
+disabled. It deliberately does not prove package installation. M5 is now passed
+by the separate [fresh-install receipt](fresh-install.json), which records 17
+passing tests and full replay from a new venv with installed wheels.
 
 With the existing Python 3.12 build environment and the real Storage Guard:
 
@@ -30,7 +31,7 @@ after the subprocesses finish. No provider credentials, service, database or
 production action is involved.
 
 The 0.05 GiB estimate covers the measured small dependency footprint, source
-exports and build products; it does not reduce the mandatory 30 GiB reserve.
+exports and build products; the default reserve remains 30 GiB.
 An unsuccessful preflight stops before any export, download or environment.
 Do not replace the real preflight with a stub or create an environment while it
 fails. The negative unit fixture checks rejection only and cannot install.

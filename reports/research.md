@@ -1,11 +1,11 @@
 # AI-01: auditable offline evaluation
 
-This release candidate implements the evaluation product: frozen input validation,
+This release implements the evaluation product: frozen input validation,
 deterministic task scorers, complete failure/resource accounting, paired clustered
 comparisons, annotation provenance and blinded audit export. Its quantitative
 study is a **synthetic estimation check**, not an evaluation of hosted models.
-The remaining release gate is a fresh installation in a clean environment;
-Storage Guard currently prevents creating that environment locally.
+The fresh-install release gate also passes: 17 tests, the CLI and all published
+scorecards reproduce from installed wheels in a new isolated environment.
 
 ## Question and evidence boundary
 
@@ -133,10 +133,17 @@ statistics match the frozen bytes. The added regression test checks this exact
 unattempted-group boundary. Historical nonconformant results are explicitly
 named and are not active released scorecards.
 
-M5 requires reproduction from a fresh installed package. The local storage
-preflight fell below the required thirty-GiB reserve, so no dependency install
-or new environment was attempted. Existing pinned dependencies were used
-read-only for development. Clean source export and fresh package installation
-are reported as separate proof boundaries; the latter remains a release gate.
+M5 requires reproduction from a fresh installed package. After the original
+thirty-GiB preflight blocked it, the user explicitly authorized proceeding with
+a smaller reserve for this task. The real preflight passed at a one-GiB reserve.
+Both projects were built as wheels from committed sources and installed into a
+new venv without system site packages. The five pinned public dependency wheels
+were obtained via HTTPS and checked against PyPI SHA-256 metadata after pip's
+index connection failed. Installation used --no-index; evaluation then ran with
+networking disabled and reproduced every published scorecard and contract check.
+The [receipt](../docs/fresh-install.json) records the tested revision, wheel
+hashes, dependency sources and scoped authorization. The disposable environment
+and source exports were removed after completion; the shared environment was
+not changed. Clean export and fresh installation remain separate proof records.
 No hosted model, actual provider price, operational reliability, empirical
 population performance, training contamination guarantee or deployment is claimed.

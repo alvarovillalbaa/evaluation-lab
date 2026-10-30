@@ -1,4 +1,4 @@
-# Release-candidate evidence and remaining gate
+# AI-01 release evidence
 
 AI-01 is the next dependency-ready part of the ZIP's recommended first slice.
 FND-01 and EN-03 remain unchanged. This repository supplies an offline evaluator,
@@ -18,7 +18,7 @@ FND-02 or any other portfolio spec.
 | M1–M2 / G01–G02 | Thirteen manually specified known answers, offline CLI/API, every aggregate bound to row IDs and raw attempt hashes |
 | M3 | Scripted runtime plus pinned external EN-03 import; pilot variance and 233-group planning estimate retained |
 | M4 / G03–G05 | Frozen 2,880-task estimation matrix, forty independent groups, complete outcomes, inconclusive gate and explicit exclusions; blinded packet pending, no subjective/human claims |
-| M5 | CLI, report template, reference packs and reproduction tools implemented; **fresh installation remains pending** |
+| M5 | Installed project/dependency wheels in a fresh isolated venv; all 17 tests, CLI and published scorecards reproduced with networking disabled; docs/fresh-install.json |
 
 The [verification receipt](verification.json) records conformance evidence:
 3,595 scored rows, 3,905 attempts, 34 FND-01 envelopes,
@@ -48,29 +48,41 @@ declared existing FND-01 sources/dependencies. It is not proof of a fresh instal
 The [clean-export receipt](clean-export.json) passed all fifteen tests, the CLI
 and full scorecard/contract replay with networking disabled.
 The same tool's --fresh-python option checks an independently created clean
-installation without adding either project's source path. That step must wait
-for Storage Guard to pass or an authorized clean remote environment.
-The [fresh-install helper](reproduction.md) prepares a disposable wheel-based
-installation only after that preflight succeeds. Its negative guard fixture
-adds a sixteenth test and verifies that rejection prevents exports, downloads
-and environment creation. The real installation remains unexecuted.
+installation without adding either project's source path. The
+[fresh-install receipt](fresh-install.json) now passes with 17 tests, the CLI,
+3,595 scorecard rows, 3,905 retained attempts and all 34 FND-01 envelopes.
+Both evaluation-lab and research-contracts imported from the fresh venv's
+installed site packages, without inheriting either source tree or system packages.
+The [fresh-install helper](reproduction.md) records the explicitly approved
+reserve exception and verifies dependency hashes before offline installation.
+Default reserve rejection and missing-authorization behavior both have tests.
 The [updated isolated-export receipt](clean-export-16-tests.json) passes all
 sixteen tests and full replay. The [installation-gate receipt](install-gate.json)
-records the real helper stopping at preflight before creating any environment.
+records the historical helper stopping at preflight before any environment.
 
 The actual install-check invocation reported 17.9 GiB free against 30.1 GiB
 required. The [third-turn blocker audit](blocker-audit.json) rechecked capacity
-at 21.7 GiB: M5 remains blocked, with no managed remote executor tool exposed.
+at 21.7 GiB. These are preserved pre-approval snapshots, resolved by the fresh
+installation proof after the user approved a task-specific reserve exception.
 The installed dependency footprint was measured before estimating
-the small disposable environment; no environment/dependency creation, large
-worktree, app build or database was attempted after the failure. Source and
+the small disposable environment; no environment or dependency installation
+was attempted before that approval. Source and
 compressed synthetic evidence are bounded; no unrelated files, caches or
 workspaces were deleted. Existing Python 3.12.14 dependencies were read-only:
 jsonschema 4.24.0, referencing 0.30.2, jsonschema-specifications 2023.7.1,
 attrs 23.1.0 and rpds-py 0.30.0. Interpreter/dependency versions are retained in
 each execution receipt. Provider calls and spend were zero.
 
-No CI/CD, infrastructure, dependency environment, production or automation
-configuration has been changed. Repository publication is private; redistribution
-licensing remains unassigned. Do not mark the release complete or merge the
-candidate while the required fresh-installation gate remains unverified.
+The approved verification used a one-GiB reserve and left global Storage Guard
+policy unchanged. Wheels were built in task-owned source exports; dependency
+downloads and the venv used no shared cache. Pip's index DNS failure was resolved
+by obtaining the pinned public wheels via HTTPS and checking official PyPI hashes.
+Installation and replay used no network. Temporary exports, wheels and the venv
+were removed; the original build/dependency environment and producer repositories
+remain unchanged.
+
+No CI/CD, infrastructure, production or automation configuration has been
+changed. Repository publication is private; redistribution licensing remains
+unassigned. Hosted-model, human-graded and physical validation claims remain
+excluded. All selected AI-01 release gates are satisfied by the linked evidence;
+the [release status](release-status.json) binds that conclusion to the M5 receipt.
