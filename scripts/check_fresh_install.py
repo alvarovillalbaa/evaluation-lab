@@ -34,9 +34,15 @@ def main():
     parser.add_argument("--contracts-repo", type=Path, required=True)
     parser.add_argument("--storage-guard", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--reserve-gib", type=float, default=30)
+    parser.add_argument("--reserve-authorization", help="Explicit user authorization for a task-scoped reserve below 30 GiB")
     args = parser.parse_args()
+    if args.reserve_gib < 0:
+        parser.error("reserve must be nonnegative")
+    if args.reserve_gib < 30 and not args.reserve_authorization:
+        parser.error("a lower reserve requires explicit user authorization")
     # This must precede exports, wheels, downloads and environment creation.
-    execute([sys.executable, args.storage_guard, "preflight", "--need-gib", "0.05"])
+    execute([sys.executable, args.storage_guard, "preflight", "--need-gib", "0.05", "--reserve-gib", args.reserve_gib])
     if args.receipt.exists():
         raise ValueError("Preserve existing verification receipts")
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT).strip():
@@ -76,6 +82,9 @@ def main():
             "wheel_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(wheels.glob("*.whl"))},
             "mode": "Fresh venv, no system site packages; wheel installation with --no-index; networking disabled during replay",
             "temporary_resources": "Only task-owned exports, wheels and venv; removed after subprocesses completed"}
+        receipt["storage_preflight"] = {"reserve_gib": args.reserve_gib, "estimated_need_gib": 0.05,
+            "authorization": args.reserve_authorization,
+            "scope": "This verification invocation only; global storage policy unchanged"}
         args.receipt.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print("Fresh installation receipt: " + str(args.receipt), flush=True)
 

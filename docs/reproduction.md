@@ -35,6 +35,13 @@ An unsuccessful preflight stops before any export, download or environment.
 Do not replace the real preflight with a stub or create an environment while it
 fails. The negative unit fixture checks rejection only and cannot install.
 
+The user subsequently approved an exception for this task: “Apruebo. No hace
+falta 30.1GiB. Hazlo.” The helper keeps its default 30 GiB reserve; this one M5
+invocation can use --reserve-gib 1 with --reserve-authorization recording that
+approval. It still runs the real preflight, retains a small free-space floor
+and writes the authorization into the installation receipt. No global policy
+or shared environment is changed.
+
 For an authorized clean remote environment with its own approved resource
 procedure, install the committed project wheels and pinned dependencies there,
 then invoke scripts/verify_release.py with --fresh-python pointing to that
