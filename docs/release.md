@@ -58,8 +58,10 @@ The [updated isolated-export receipt](clean-export-16-tests.json) passes all
 sixteen tests and full replay. The [installation-gate receipt](install-gate.json)
 records the real helper stopping at preflight before creating any environment.
 
-Local Storage Guard reported 17.9 GiB free against 30.1 GiB required at the latest
-preflight. The installed dependency footprint was measured before estimating
+The actual install-check invocation reported 17.9 GiB free against 30.1 GiB
+required. The [third-turn blocker audit](blocker-audit.json) rechecked capacity
+at 21.7 GiB: M5 remains blocked, with no managed remote executor tool exposed.
+The installed dependency footprint was measured before estimating
 the small disposable environment; no environment/dependency creation, large
 worktree, app build or database was attempted after the failure. Source and
 compressed synthetic evidence are bounded; no unrelated files, caches or
