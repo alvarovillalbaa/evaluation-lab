@@ -42,6 +42,12 @@ approval. It still runs the real preflight, retains a small free-space floor
 and writes the authorization into the installation receipt. No global policy
 or shared environment is changed.
 
+When pip cannot reach the index but verified wheel files are available, pass
+--dependency-wheels pointing to a task-owned directory with sources.json.
+That manifest records each filename, pinned version, PyPI metadata URL and
+SHA-256; the helper verifies every hash before copying a wheel. Installation
+still uses --no-index. The receipt retains this acquisition provenance.
+
 For an authorized clean remote environment with its own approved resource
 procedure, install the committed project wheels and pinned dependencies there,
 then invoke scripts/verify_release.py with --fresh-python pointing to that

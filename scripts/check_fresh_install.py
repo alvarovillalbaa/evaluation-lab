@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--reserve-gib", type=float, default=30)
     parser.add_argument("--reserve-authorization", help="Explicit user authorization for a task-scoped reserve below 30 GiB")
+    parser.add_argument("--dependency-wheels", type=Path, help="Preverified dependency wheelhouse with sources.json, for offline installation")
     args = parser.parse_args()
     if args.reserve_gib < 0:
         parser.error("reserve must be nonnegative")
@@ -66,9 +67,23 @@ def main():
             execute([*pip, "wheel", "--no-deps", "--no-build-isolation", "--wheel-dir", wheels, source], env=task_env)
         requirements = [line.strip() for line in (own_source / "requirements.lock").read_text().splitlines()
                         if line.strip() and not line.startswith("research-contracts==")]
-        print("Downloading only the frozen public dependency wheels", flush=True)
-        execute([*pip, "download", "--only-binary=:all:", "--no-deps", "--index-url", "https://pypi.org/simple",
-                 "--timeout", "20", "--retries", "1", "--dest", wheels, *requirements], env=task_env)
+        dependency_sources = None
+        if args.dependency_wheels:
+            dependency_root = args.dependency_wheels.resolve(strict=True)
+            dependency_sources = json.loads((dependency_root / "sources.json").read_text())
+            for filename, metadata in dependency_sources["files"].items():
+                source = (dependency_root / filename).resolve(strict=True)
+                if not source.is_relative_to(dependency_root) or Path(filename).name != filename or not filename.endswith(".whl"):
+                    raise ValueError("Invalid dependency wheel locator")
+                data = source.read_bytes()
+                if hashlib.sha256(data).hexdigest() != metadata["sha256"]:
+                    raise ValueError("Dependency wheel hash mismatch: " + filename)
+                (wheels / filename).write_bytes(data)
+            print("Using SHA-256-verified, preloaded dependency wheels", flush=True)
+        else:
+            print("Downloading only the frozen public dependency wheels", flush=True)
+            execute([*pip, "download", "--only-binary=:all:", "--no-deps", "--index-url", "https://pypi.org/simple",
+                     "--timeout", "20", "--retries", "1", "--dest", wheels, *requirements], env=task_env)
         fresh = scratch / "venv"
         execute([sys.executable, "-m", "venv", "--without-pip", fresh], env=task_env)
         fresh_python = fresh / "bin/python"
@@ -79,6 +94,7 @@ def main():
                  "--fresh-python", fresh_python, "--receipt", args.receipt], env=task_env, cwd=ROOT)
         receipt = json.loads(args.receipt.read_text())
         receipt["installation"] = {"contracts_revision": contracts_revision,
+            "dependency_sources": dependency_sources,
             "wheel_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(wheels.glob("*.whl"))},
             "mode": "Fresh venv, no system site packages; wheel installation with --no-index; networking disabled during replay",
             "temporary_resources": "Only task-owned exports, wheels and venv; removed after subprocesses completed"}
