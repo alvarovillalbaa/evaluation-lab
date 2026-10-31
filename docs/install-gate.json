@@ -1,0 +1,12 @@
+{
+  "fresh_environment_created": false,
+  "gate": "AI-01-M5-fresh-install",
+  "installation_attempted": false,
+  "next_action": "Satisfy Storage Guard or supply an authorized clean remote installation; then run scripts/check_fresh_install.py.",
+  "observed_at": "2026-10-29T16:24:12.947135+00:00",
+  "pr": "https://github.com/alvarovillalbaa/evaluation-lab/pull/1",
+  "preflight_exit_code": 2,
+  "preflight_output": "Free: 17.9 GiB; required including reserve: 30.1 GiB",
+  "source_revision": "2c9c31a571f6d3636304cde0eb4c57584fd03f7a",
+  "status": "BLOCKED"
+}

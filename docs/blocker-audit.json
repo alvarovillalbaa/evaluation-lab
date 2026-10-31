@@ -1,0 +1,18 @@
+{
+  "cloud_runtime_skill_read": true,
+  "consecutive_goal_turns_with_same_blocker": 3,
+  "fresh_install_receipt_present": false,
+  "gate": "AI-01-M5-fresh-install",
+  "local_preflight": {
+    "exit_code": 2,
+    "free_gib": 21.7,
+    "required_including_reserve_gib": 30.1
+  },
+  "managed_executor_tool_available": false,
+  "next_action": "Satisfy the storage preflight or provide an authorized clean remote interpreter; then complete the documented M5 installation proof before merging.",
+  "pr": "https://github.com/alvarovillalbaa/evaluation-lab/pull/1",
+  "pr_state": "open draft",
+  "recorded_at": "2026-10-30T21:34:52.980493+00:00",
+  "source_revision": "eecb7dcc0e7cf7cb13915b823109a99df4a3e8d0",
+  "status": "BLOCKED"
+}

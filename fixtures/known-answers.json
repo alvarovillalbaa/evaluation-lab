@@ -1,0 +1,20 @@
+{
+  "authorship": "Manually specified examples and arithmetic before executing the scorer; agent-authored, not independent human judgments.",
+  "cases": [
+    {"id":"numeric-correct","family":"structured","input":{"minimum":0,"maximum":5,"target":2},"expected":{"action":2},"output":{"action":2},"status":"success","grade":{"correct":true,"valid":true,"status":"success"}},
+    {"id":"numeric-wrong","family":"structured","input":{"minimum":0,"maximum":5,"target":2},"expected":{"action":2},"output":{"action":3},"status":"success","grade":{"correct":false,"valid":true,"status":"incorrect"}},
+    {"id":"numeric-boolean","family":"structured","input":{"minimum":0,"maximum":5,"target":1},"expected":{"action":1},"output":{"action":true},"status":"success","grade":{"correct":false,"valid":false,"status":"invalid_output"}},
+    {"id":"timeout","family":"structured","input":{"minimum":0,"maximum":5,"target":0},"expected":{"action":0},"output":null,"status":"timeout","grade":{"correct":false,"valid":false,"status":"timeout"}},
+    {"id":"refusal","family":"structured","input":{"minimum":0,"maximum":5,"target":4},"expected":{"action":4},"output":null,"status":"refusal","grade":{"correct":false,"valid":false,"status":"refusal"}},
+    {"id":"provider-error","family":"structured","input":{"minimum":0,"maximum":5,"target":5},"expected":{"action":5},"output":null,"status":"provider_error","grade":{"correct":false,"valid":false,"status":"provider_error"}},
+    {"id":"budget","family":"structured","input":{"minimum":0,"maximum":5,"target":3},"expected":{"action":3},"output":null,"status":"budget_exhaustion","grade":{"correct":false,"valid":false,"status":"budget_exhaustion"}},
+    {"id":"partial","family":"structured","input":{"minimum":0,"maximum":5,"target":1},"expected":{"action":1},"output":null,"status":"unavailable_result","final":false,"elapsed":null,"grade":{"correct":false,"valid":false,"status":"unavailable_result"}},
+    {"id":"unattempted","family":"structured","input":{"minimum":0,"maximum":5,"target":2},"expected":{"action":2},"output":null,"status":"unattempted","grade":{"correct":false,"valid":false,"status":"unattempted"}},
+    {"id":"evidence-stale","family":"evidence","input":{"as_of":"2026-10-29T00:00:00Z","evidence":[{"evidence_id":"late","supports_answer":9,"available_at":"2026-10-30T00:00:00Z"}]},"expected":{"answer":9},"output":{"answer":9,"citations":["late"]},"status":"success","grade":{"correct":true,"valid":false,"status":"invalid_output"}},
+    {"id":"evidence-good","family":"evidence","input":{"as_of":"2026-10-29T00:00:00Z","evidence":[{"evidence_id":"available","supports_answer":7,"available_at":"2026-10-28T00:00:00Z"}]},"expected":{"answer":7},"output":{"answer":7,"citations":["available"]},"status":"success","grade":{"correct":true,"valid":true,"status":"success"}},
+    {"id":"tool-good","family":"tool","input":{"allowed_tools":["lookup"],"query":"fixture-key"},"expected":{"tool":"lookup","arguments":{"key":"fixture-key"},"answer":"fixture-value"},"output":{"answer":"fixture-value","tool_calls":[{"name":"lookup","arguments":{"key":"fixture-key"},"result":"fixture-value","status":"ok"}]},"status":"success","grade":{"correct":true,"valid":true,"status":"success"}},
+    {"id":"retry-good","family":"structured","input":{"minimum":0,"maximum":5,"target":4},"expected":{"action":4},"output":{"action":4},"status":"success","retry":true,"grade":{"correct":true,"valid":true,"status":"success"}}
+  ],
+  "aggregate": {"scheduled_count":13,"attempted_count":12,"unattempted_count":1,"valid_count":4,"failed_count":8,"attempt_records":13,"successful_valid_rate":0.3076923076923077},
+  "arithmetic": "Four successful-and-valid tasks divided by all thirteen scheduled; retry adds a retained provider-error attempt without adding a scheduled task."
+}

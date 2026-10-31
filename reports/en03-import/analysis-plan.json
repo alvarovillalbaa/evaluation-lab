@@ -1,0 +1,1 @@
+{"bootstrap_samples":2000,"control":"rule","direction":"minimize","metric":"objective","practical_effect":0,"seed":731,"track":"controlled","treatment":"mpc-vintage-96","unit":"EUR","version":"ai01-analysis-0.1.0"}

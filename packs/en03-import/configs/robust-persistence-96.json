@@ -1,0 +1,1 @@
+{"budget":{"id":"source-2s-per-decision","spend":0,"version":"budget-001","wall_time_ms":192000},"harness":{"id":"robust-persistence-96","version":"local-policy-001"},"model":{"family":"no-model","id":"no-model","version":"da1ad4df12bcb0e9411cbfd34b3db4bdc881353e"},"tools":{"allowlist":[],"id":"no-tools","information_scope":"causal","version":"fixture-001"}}

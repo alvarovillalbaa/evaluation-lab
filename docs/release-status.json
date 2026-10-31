@@ -1,0 +1,15 @@
+{
+  "evidence": {
+    "locator": "fresh-install.json",
+    "sha256": "540f380d69e69eb42e05b58c34324d9f1c9dc42c1d62d5d5f0a161b79b1d0997"
+  },
+  "gate": "AI-01-M5",
+  "historical_blocker_receipts": [
+    "install-gate.json",
+    "blocker-audit.json"
+  ],
+  "remaining_required_gates": [],
+  "status": "READY",
+  "storage_exception": "Explicit current-task user approval; one-GiB reserve, default policy unchanged",
+  "temporary_resources_removed": true
+}

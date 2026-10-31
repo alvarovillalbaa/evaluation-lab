@@ -1,0 +1,82 @@
+{
+  "dependency_installation_proven": true,
+  "installation": {
+    "contracts_revision": "0060f9af3a4158136b546f2b8ca195c49182d498",
+    "dependency_sources": {
+      "files": {
+        "attrs-23.1.0-py3-none-any.whl": {
+          "package": "attrs",
+          "pypi_metadata_url": "https://pypi.org/pypi/attrs/23.1.0/json",
+          "sha256": "1f28b4522cdc2fb4256ac1a020c78acf9cba2c6b461ccd2c126f3aa8e8335d04",
+          "url": "https://files.pythonhosted.org/packages/f0/eb/fcb708c7bf5056045e9e98f62b93bd7467eb718b0202e7698eb11d66416c/attrs-23.1.0-py3-none-any.whl",
+          "version": "23.1.0"
+        },
+        "jsonschema-4.24.0-py3-none-any.whl": {
+          "package": "jsonschema",
+          "pypi_metadata_url": "https://pypi.org/pypi/jsonschema/4.24.0/json",
+          "sha256": "a462455f19f5faf404a7902952b6f0e3ce868f3ee09a359b05eca6673bd8412d",
+          "url": "https://files.pythonhosted.org/packages/a2/3d/023389198f69c722d039351050738d6755376c8fd343e91dc493ea485905/jsonschema-4.24.0-py3-none-any.whl",
+          "version": "4.24.0"
+        },
+        "jsonschema_specifications-2023.7.1-py3-none-any.whl": {
+          "package": "jsonschema-specifications",
+          "pypi_metadata_url": "https://pypi.org/pypi/jsonschema-specifications/2023.7.1/json",
+          "sha256": "05adf340b659828a004220a9613be00fa3f223f2b82002e273dee62fd50524b1",
+          "url": "https://files.pythonhosted.org/packages/1c/24/83349ac2189cc2435e84da3f69ba3c97314d3c0622628e55171c6798ed80/jsonschema_specifications-2023.7.1-py3-none-any.whl",
+          "version": "2023.7.1"
+        },
+        "referencing-0.30.2-py3-none-any.whl": {
+          "package": "referencing",
+          "pypi_metadata_url": "https://pypi.org/pypi/referencing/0.30.2/json",
+          "sha256": "449b6669b6121a9e96a7f9e410b245d471e8d48964c67113ce9afe50c8dd7bdf",
+          "url": "https://files.pythonhosted.org/packages/be/8e/56d6f1e2d591f4d6cbcba446cac4a1b0dc4f584537e2071d9bcee8eeab6b/referencing-0.30.2-py3-none-any.whl",
+          "version": "0.30.2"
+        },
+        "rpds_py-0.30.0-cp312-cp312-macosx_11_0_arm64.whl": {
+          "package": "rpds-py",
+          "pypi_metadata_url": "https://pypi.org/pypi/rpds-py/0.30.0/json",
+          "sha256": "6abc8880d9d036ecaafe709079969f56e876fcf107f7a8e9920ba6d5a3878d05",
+          "url": "https://files.pythonhosted.org/packages/4d/a1/bca7fd3d452b272e13335db8d6b0b3ecde0f90ad6f16f3328c6fb150c889/rpds_py-0.30.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "0.30.0"
+        }
+      },
+      "source": "PyPI pinned-release JSON API"
+    },
+    "mode": "Fresh venv, no system site packages; wheel installation with --no-index; networking disabled during replay",
+    "temporary_resources": "Only task-owned exports, wheels and venv; removed after subprocesses completed",
+    "wheel_sha256": {
+      "attrs-23.1.0-py3-none-any.whl": "1f28b4522cdc2fb4256ac1a020c78acf9cba2c6b461ccd2c126f3aa8e8335d04",
+      "evaluation_lab-0.1.0-py3-none-any.whl": "8088b591349cf6820c023ffd7ecd9e9197694c822edbf86c18b6ef0685ab664f",
+      "jsonschema-4.24.0-py3-none-any.whl": "a462455f19f5faf404a7902952b6f0e3ce868f3ee09a359b05eca6673bd8412d",
+      "jsonschema_specifications-2023.7.1-py3-none-any.whl": "05adf340b659828a004220a9613be00fa3f223f2b82002e273dee62fd50524b1",
+      "referencing-0.30.2-py3-none-any.whl": "449b6669b6121a9e96a7f9e410b245d471e8d48964c67113ce9afe50c8dd7bdf",
+      "research_contracts-0.1.0-py3-none-any.whl": "14de2d0dd0c9a9bede2ef58ef7b378d0d58b75b00019fad0910d796d7112fed8",
+      "rpds_py-0.30.0-cp312-cp312-macosx_11_0_arm64.whl": "6abc8880d9d036ecaafe709079969f56e876fcf107f7a8e9920ba6d5a3878d05"
+    }
+  },
+  "mode": "install",
+  "network": "disabled",
+  "package_from_fresh_install": true,
+  "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "source_revision": "251e14d1aaf708ed0eff633412d5a739258a2e35",
+  "status": "PASS",
+  "storage_preflight": {
+    "authorization": "Explicit user approval: Apruebo. No hace falta 30.1GiB. Hazlo. Exception for AI-01 M5 only.",
+    "estimated_need_gib": 0.05,
+    "reserve_gib": 1.0,
+    "scope": "This verification invocation only; global storage policy unchanged"
+  },
+  "tests": 17,
+  "verification": {
+    "human_audit": "pending; no human-graded claim",
+    "imported_domain_episodes": 270,
+    "main_independent_groups": 40,
+    "main_rows": 2880,
+    "manual_known_answers": 13,
+    "result_envelopes": 34,
+    "retained_attempt_records": 3905,
+    "scorecard_rows": 3595,
+    "status": "PASS",
+    "unsupported_cells": 2
+  }
+}

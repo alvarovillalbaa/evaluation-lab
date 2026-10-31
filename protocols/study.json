@@ -1,0 +1,44 @@
+{
+  "protocol_id": "ai01-scripted-estimation-001",
+  "version": "0.1.0",
+  "question": "Can the evaluator preserve denominators, factor identities, resource accounting and paired uncertainty under controlled synthetic error mechanisms?",
+  "hypothesis": "Mechanical conformance: the manual answer key is reproduced, seeded leakage is rejected, and all scheduled tasks and attempts reconcile. Hosted-model H1/H2/H3 remain untested.",
+  "primary_endpoint": "Successful-and-valid final tasks divided by every scheduled task; retry attempts are not extra tasks.",
+  "primary_comparison": {
+    "version": "ai01-analysis-0.1.0",
+    "control": "fixture-alpha-single-small",
+    "treatment": "fixture-alpha-verified-small",
+    "track": "controlled",
+    "metric": "successful_and_valid",
+    "unit": "1",
+    "practical_effect": 0.05,
+    "bootstrap_samples": 2000,
+    "seed": 731
+  },
+  "pilot_seeds": [0, 1, 2, 3, 4, 5],
+  "main_seed_start": 100,
+  "main_group_count": 40,
+  "task_families": ["structured", "evidence", "tool"],
+  "repetitions": 2,
+  "matrix": "Two scripted fixture families x single/tool-loop/verified x small/large resources, plus deterministic baseline at both budgets; fixture-beta verification cells explicitly unsupported.",
+  "tracks": "Primary controlled track fixes input, permitted tools, task/scorer versions and allowed total budgets. Deployment diagnostic matches total wall-time ceilings and reports quality/resource coverage separately.",
+  "independent_unit": "Source seed group containing three related task families and nested repeated outcomes; never count attempts or repetitions as independent units.",
+  "sample_size_policy": "Pilot cluster-difference variance and the proposed five-point effect are reported before main analysis. Forty groups are a bounded estimation allocation; if pilot-based planning requires more, report insufficient power and no superiority claim.",
+  "execution_order": "Shuffle all scheduled operations with seed 917; record every operation in order, including unattempted cases. No provider-time drift can be inferred from this local fixture producer.",
+  "stress_conditions": ["tool-timeout", "malformed-observation", "stale-evidence", "context-truncation", "irrelevant-instructions"],
+  "failure_policy": "Preserve all scheduled rows and every attempt; partial final results and unattempted rows fail the primary endpoint. Unknown latency/cost stays null with reasons. Reject duplicate/foreign task identities, missing versions, leakage and changed rubric/data seals.",
+  "stopping_rule": "Evaluate the frozen complete matrix once; no outcome-based tuning, exclusions or early stopping. Corrections require a new protocol/deviation record; retain first outcomes.",
+  "audit_policy": "Export a stratified randomized blinded audit pack and separate identity key. No human/model graded performance claims until actual calibrated, adjudicated annotations exist. Synthetic annotation fixtures test the workflow only.",
+  "resources": {"max_provider_calls":0,"max_provider_spend_eur":0,"max_scheduled_main_tasks":2880,"max_expected_source_evidence_mib":12},
+  "exclusions": [
+    "No hosted models, paid provider runs, subjective conversational quality or human agreement claims.",
+    "FND-02, AE-04 and AE-07 are optional integrations and are not implemented here. EN-03 provides an immutable external trace import.",
+    "No pretraining-contamination guarantee, operational controller ranking, physical validation or production deployment."
+  ],
+  "limitations": [
+    "Synthetic scripted systems intentionally exercise error mechanisms; their ranking cannot establish real-model harness effects.",
+    "Latency/cost values in the fixture producer are labelled synthetic. Actual evaluator wall time is recorded separately; CPU energy and human burden are not measured.",
+    "Local Git freeze proves version ordering, not external preregistration or independent human review.",
+    "Primary bootstrap intervals describe the declared synthetic source-group distribution. Other model/harness/budget comparisons are exploratory without multiplicity-adjusted claims."
+  ]
+}
