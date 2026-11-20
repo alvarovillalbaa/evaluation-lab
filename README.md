@@ -1,5 +1,9 @@
 # evaluation-lab
 
+<!-- project-family:start -->
+> **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** AI
+<!-- project-family:end -->
+
 AI-01 v0.1.0 is an offline CLI and library for scoring frozen decision traces.
 It preserves every scheduled task, every attempt, explicit failure types,
 unknown measurements and model/harness/tool/budget identities. Domain producers
