@@ -1,0 +1,76 @@
+{
+  "counterexamples": [
+    "jointly delete one original group from both arms while retaining original aggregates",
+    "constructed mixed-class cards in both orders",
+    "uniform false measured label with synthetic attempts"
+  ],
+  "new_empirical_observations": 0,
+  "new_independent_confirmatory_groups": 0,
+  "purpose": "Retrospective comparison integrity diagnostics; historical main outcomes already inspected; no new confirmation.",
+  "removed_group": "source-0100",
+  "replays": {
+    "deployment": {
+      "original_comparison": "reports/main/deployment-comparison.json",
+      "plan": {
+        "bootstrap_samples": 2000,
+        "control": "fixture-alpha-single-small",
+        "direction": "maximize",
+        "expected_source_bundle_sha256": [
+          "559d3fc1cd88198d6237d77589a609ff9eeb23461551dbe2fed29a20332bdd27"
+        ],
+        "matched_axis": "wall_time_ms",
+        "metric": "successful_and_valid",
+        "practical_effect": 0.05,
+        "seed": 731,
+        "track": "deployment",
+        "treatment": "fixture-alpha-verified-small",
+        "unit": "1",
+        "version": "ai01-source-analysis-1.0.0"
+      },
+      "scorecard": "reports/main/scorecard.json.gz",
+      "source": "packs/main/bundle.json.gz"
+    },
+    "en03": {
+      "original_comparison": "reports/en03-import/comparison.json",
+      "plan": {
+        "bootstrap_samples": 2000,
+        "control": "rule",
+        "direction": "minimize",
+        "expected_source_bundle_sha256": [
+          "045c830fae416af06d74f082a71b41853e0acac514b4480d959c47add97a449c"
+        ],
+        "metric": "objective",
+        "practical_effect": 0,
+        "seed": 731,
+        "track": "controlled",
+        "treatment": "mpc-vintage-96",
+        "unit": "EUR",
+        "version": "ai01-source-analysis-1.0.0"
+      },
+      "scorecard": "reports/en03-import/scorecard.json.gz",
+      "source": "packs/en03-import/bundle.json.gz"
+    },
+    "main": {
+      "original_comparison": "reports/main/comparison.json",
+      "plan": {
+        "bootstrap_samples": 2000,
+        "control": "fixture-alpha-single-small",
+        "direction": "maximize",
+        "expected_source_bundle_sha256": [
+          "559d3fc1cd88198d6237d77589a609ff9eeb23461551dbe2fed29a20332bdd27"
+        ],
+        "metric": "successful_and_valid",
+        "practical_effect": 0.05,
+        "seed": 731,
+        "track": "controlled",
+        "treatment": "fixture-alpha-verified-small",
+        "unit": "1",
+        "version": "ai01-source-analysis-1.0.0"
+      },
+      "scorecard": "reports/main/scorecard.json.gz",
+      "source": "packs/main/bundle.json.gz"
+    }
+  },
+  "source_change_policy": "After first diagnostics, preserve these inputs/source/results and create a successor version.",
+  "version": "ai01-source-diagnostic-protocol-1.0.0"
+}
