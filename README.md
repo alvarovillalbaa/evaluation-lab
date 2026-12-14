@@ -9,6 +9,10 @@ It preserves every scheduled task, every attempt, explicit failure types,
 unknown measurements and model/harness/tool/budget identities. Domain producers
 retain ownership of physical truth; FND-01 owns interchange validation.
 
+The opt-in [complete comparison successor](successors/source-bound-comparison-v1/README.md)
+reconciles cards with registered original traces and separates conditional
+numerical results from evidence credibility. The frozen 0.1 release is preserved.
+
 Python 3.11+ and the pinned packages in requirements.lock are required. FND-01
 is a separately released local package; no public registry availability is
 assumed. In this workspace a compatible existing environment can use:
