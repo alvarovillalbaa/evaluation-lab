@@ -1,0 +1,75 @@
+{
+  "active_file_sha256": {
+    "README.md": "be71247717b204b6cdc251014a00876a23aeb3f4422771c8f8d11b55ce67632e",
+    "docs/references/source-bound-comparison-v1.md": "3d17459dededed7367b571ff95d8cfc5eacd70c875ae55888b7f6590c5124474",
+    "successors/source-bound-comparison-v1/README.md": "afbff0e661f1038240e80313b497f52ca8c49ee22cdb84681466368470c71338",
+    "successors/source-bound-comparison-v1/baseline.json": "3b0982ab0361877253e1aed214d8223d088a767f185660fc045781ad7e7c4ec6",
+    "successors/source-bound-comparison-v1/freeze.json": "4dbad6fe2f4914c188e9b66d8e374cf521a8be010293895477a50cb3ae405f76",
+    "successors/source-bound-comparison-v1/protocol.json": "8efe445194593e2935fbbde170e0158a2f9a2d33771afb462bc0e17b56f82d52",
+    "successors/source-bound-comparison-v1/results/diagnostic.json": "f9bc544348c3b20c7cee1ab18848d94d2d6759ec5db96356cd99952c866e973b",
+    "successors/source-bound-comparison-v1/source_bound.py": "62aa50a44d68f3a7a4a5dd2522321ee7199a6093dddea18d998563836e98bf8c",
+    "successors/source-bound-comparison-v1/study.py": "6d18cfb7679c14ad0404c5430b34e1b4d9b7d18594a049d66dceb0ed69ee8805",
+    "successors/source-bound-comparison-v1/test_source_bound.py": "61211589bc838b029ebc0da902d0f866fecddb2ce5628474dacfdeb1a2660dd1"
+  },
+  "checks": [
+    "17 focused tests PASS",
+    "17 original tests PASS",
+    "scripts/verify.py PASS",
+    "source-bound diagnostic first capture PASS",
+    "current-source gitless export repeats17 new tests, exact diagnostic and public CLI with socket and DNS denied PASS",
+    "git diff --check PASS",
+    "all new text checked with git diff --no-index --check PASS"
+  ],
+  "diagnostic": {
+    "legacy_main_deployment_en03_statistics_unchanged": true,
+    "main_clusters": 40,
+    "main_effect": 0.05416666666666666,
+    "mixed_classes_refused_both_orders": true,
+    "new_empirical_observations": 0,
+    "new_independent_confirmatory_groups": 0,
+    "new_joint_deletion_refused": true,
+    "old_joint_deletion_accepted_rows": 2808,
+    "old_joint_deletion_effect": 0.059829059829059825,
+    "version": "ai01-source-diagnostic-1.0.0"
+  },
+  "independent_review": "Read-only code, validation/scoring/comparator and 16-test review passed; final baseline-file pin plus refusal test raised focused count to17 before freeze.",
+  "live_jobs": [],
+  "new_unit_tests": 17,
+  "not_verified": [
+    "No new environment/install/hosted CI proof",
+    "No new independent grading/empirical data/physical validation",
+    "Continuous units/direction and evidence classes remain declarations; no authentication or population adequacy proof",
+    "No commit, branch, push or PR created; local byte freeze only"
+  ],
+  "original_unit_tests": 17,
+  "original_verifier": {
+    "human_audit": "pending",
+    "imported_domain_episodes": 270,
+    "main_independent_groups": 40,
+    "manual_known_answers": 13,
+    "result_envelopes": 34,
+    "retained_attempt_records": 3905,
+    "scorecard_rows": 3595,
+    "status": "PASS"
+  },
+  "recorded_on": "2026-11-16",
+  "scope": "Opt-in local complete trace/card reconciliation; unchanged frozen 0.1 APIs and outcomes.",
+  "source_export": {
+    "dependency_installation_proven": false,
+    "exported_contract_files": 12,
+    "exported_project_bytes": 2344199,
+    "exported_project_files": 155,
+    "git_metadata_present": false,
+    "network": "denied",
+    "new_diagnostic_reproduced": true,
+    "new_tests": 17,
+    "proof": "Current-source gitless network-denied export using existing dependencies; no fresh environment or install.",
+    "public_cli_matches_main": true,
+    "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "status": "PASS",
+    "temporary_export_removed_after_check": true
+  },
+  "source_export_receipt": "docs/results/2026/11-16/source-bound-comparison-v1-export.json",
+  "source_export_receipt_sha256": "d42bd3acdff039ae6915d7889b18216750c711ebff8b19883e9d2c46e608ad0f",
+  "status": "PASS"
+}

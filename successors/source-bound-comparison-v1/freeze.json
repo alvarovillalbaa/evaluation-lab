@@ -1,0 +1,26 @@
+{
+  "files": {
+    "packs/en03-import/bundle.json.gz": "e71dc5049c3d5eda47e809dfabe0c0106ed66662721059b1844aa21979b2029c",
+    "packs/main/bundle.json.gz": "1bd56bc920ff81c2efdbb19ae0c9720e13d36373b8eb783f806d7a635e30e03b",
+    "protocols/freeze.json": "f58ab258c5b6df79abf48d3eeacebf3977b9f418b7ff111d1ece61636dfa6f33",
+    "protocols/frozen-source.sha256": "fa24813fc536cd24e552e52f35a579730a5febab8ee95764f4c23dd3cd37dafb",
+    "protocols/frozen-source.tar.gz": "a42ce96881ef5354808a3d61c2b2f7ecfd242aad112ed5243c242fda95eeddb8",
+    "protocols/study.json": "56735c182ee66e04b37d1947401bdfa08a7e25e72c8af9c31aaa557980339e8d",
+    "reports/en03-import/analysis-plan.json": "462abd18638253aa6d560899a4c7e77aa21104e58d08c18f85e195a45db5389a",
+    "reports/en03-import/comparison.json": "8fdbc33c73c5aa69dbae5f7e783ba4a9e0602d02f77c87e2fe4b5c2bc8076edb",
+    "reports/en03-import/scorecard.json.gz": "e0b10fac241e596683df16bbf955f0172d9cb9b5e80afe7503860d38e910a87d",
+    "reports/main/comparison.json": "269e1fb14713325e184de7d3e63548f24cb72c83bb2ee29db09e72c2355cd8db",
+    "reports/main/deployment-comparison.json": "2a9c5b7c54ec432abc9a59134b628e5ebde6caaf76996f5b7cbfd23721362baa",
+    "reports/main/scorecard.json.gz": "819bd8111be0b2bda160f9edb22e1f7d82777500f3d0755532c3a04e41d1b436",
+    "successors/source-bound-comparison-v1/baseline.json": "3b0982ab0361877253e1aed214d8223d088a767f185660fc045781ad7e7c4ec6",
+    "successors/source-bound-comparison-v1/protocol.json": "8efe445194593e2935fbbde170e0158a2f9a2d33771afb462bc0e17b56f82d52",
+    "successors/source-bound-comparison-v1/source_bound.py": "62aa50a44d68f3a7a4a5dd2522321ee7199a6093dddea18d998563836e98bf8c",
+    "successors/source-bound-comparison-v1/study.py": "6d18cfb7679c14ad0404c5430b34e1b4d9b7d18594a049d66dceb0ed69ee8805",
+    "successors/source-bound-comparison-v1/test_source_bound.py": "61211589bc838b029ebc0da902d0f866fecddb2ce5628474dacfdeb1a2660dd1"
+  },
+  "recorded_on": "2026-11-16",
+  "registration_limit": "Local byte freeze before first successor diagnostic; no Git commit or prospective empirical registration claimed.",
+  "review": "Independent read-only source and 16-test review; subsequent explicit baseline-file pin plus refusal test gives 17 tests before freeze.",
+  "study_kind": "Retrospective replay and constructed mechanism probes; old outcomes already inspected.",
+  "version": "ai01-source-diagnostic-freeze-1.0.0"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Local source comparison. No assertion of physical validation or a complete independent historical replay.",
+  "remote_base": "2e3d55667499ce807b149d136a3b73e59f2b8394",
+  "local_parent": "07dc01ee0068e470a53e4f85ae1e790a9baf7836",
+  "review": "Retain authored methods, protocols and evidence. External source bodies require documented reuse. Exclude machine-specific content. Keep failed attempts. Original frozen receipts remain at their historical paths.",
+  "omissions": {}
+}
