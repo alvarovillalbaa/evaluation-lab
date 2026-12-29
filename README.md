@@ -73,3 +73,5 @@ The [fresh-install proof](docs/fresh-install.json) passes all 17 tests, the CLI
 and full scorecard replay using installed wheels without network access.
 The [reproduction procedure](docs/reproduction.md) records the task-scoped
 storage exception authorized by the user; the default reserve remains 30 GiB.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
